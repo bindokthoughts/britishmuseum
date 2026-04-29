@@ -1,0 +1,80 @@
+@import "tailwindcss";
+
+@theme {
+  --color-primary: #f14f11;
+  --color-secondary: #0071bc;
+  --color-accent: #8dc73c;
+  --color-art: #ffba0a;
+  --color-religion: #9e005d;
+  
+  --color-museum-bg: #1a1b17;
+  --color-museum-card: rgba(255, 255, 255, 0.05);
+  --color-museum-border: rgba(255, 255, 255, 0.1);
+  
+  --color-background: #1a1b17;
+  --color-foreground: #f0f0f0;
+  
+  --font-display: "Playfair Display", serif;
+  --font-body: "Inter", sans-serif;
+}
+
+:root {
+  --background: #1a1b17;
+  --foreground: #f0f0f0;
+}
+
+@layer base {
+  body {
+    @apply bg-museum-bg text-foreground font-body antialiased selection:bg-primary/30;
+    overflow: hidden;
+  }
+  
+  h1, h2, h3 {
+    @apply font-display tracking-tight;
+  }
+}
+
+@utility glass {
+  background-color: rgba(255, 255, 255, 0.05);
+  backdrop-filter: blur(24px);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+@utility glass-card {
+  background-color: rgba(255, 255, 255, 0.05);
+  backdrop-filter: blur(24px);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  border-radius: 1rem;
+  box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.25);
+}
+
+@utility interactive-glow {
+  @apply relative after:absolute after:inset-0 after:rounded-full after:bg-primary/20 after:blur-xl after:opacity-0 hover:after:opacity-100 after:transition-opacity;
+}
+
+/* Legacy integration styles - modernized */
+#legacy-app-container {
+  @apply fixed inset-0 z-0;
+}
+
+#main-canvas {
+  @apply w-full h-full block;
+}
+
+#overlays {
+  @apply fixed inset-0 z-10 pointer-events-none;
+}
+
+#overlays > * {
+  @apply pointer-events-auto;
+}
+
+/* Custom animations */
+@keyframes float {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-10px); }
+}
+
+.animate-float {
+  animation: float 6s ease-in-out infinite;
+}
